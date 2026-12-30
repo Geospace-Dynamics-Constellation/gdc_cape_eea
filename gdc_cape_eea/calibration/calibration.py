@@ -68,13 +68,11 @@ def process_file(data_filename: Path) -> list:
         # A Custom EEA SkymapFactory
         # SWXData
 
-
     Parameters
     ----------
     data_filename: `pathlib.Path`
         Fully specificied filename of an input file.
         The file contents: Traditional binary packets in CCSDS format
-
 
     Returns
     -------
