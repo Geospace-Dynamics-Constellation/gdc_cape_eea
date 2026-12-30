@@ -94,6 +94,7 @@ intersphinx_mapping = {
     ),
     "astropy": ("http://docs.astropy.org/en/stable/", None),
     "sunpy": ("https://docs.sunpy.org/en/stable/", None),
+    "ccsdspy": ("https://docs.ccsdspy.org/en/latest/", None),
 }
 
 # -- Options for HTML output -------------------------------------------------

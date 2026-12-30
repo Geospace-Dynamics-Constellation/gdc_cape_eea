@@ -9,6 +9,16 @@ import gdc_cape_eea
 from gdc_cape_eea import _data_directory
 from gdc_cape_eea.io.file_tools import is_ascii_file
 
+__all__ = [
+    "CURRENT_STEPPER_TABLE_FILE",
+    "StepperTable",
+    "get_stepper_table_for_file",
+    "get_stepper_table_name_for_btabsel",
+    "get_unique_list",
+    "store_boot_packet",
+    "validate_stepper_table",
+]
+
 # Stub "database": boot packet BTABSEL value -> stepper table file name
 # THIS IS OUR DATABASE.
 CURRENT_STEPPER_TABLE_FILE = _data_directory / "boot_packet.txt"
@@ -99,10 +109,10 @@ class StepperTable:
     def parse_old_stepper_table(self):
         """
         Given a calibration, return the calibration structure.
+        DJG says that energies and angles may change.
 
         Parameters
         ----------
-        DJG says that energies and angles may change
         calib_filename: str
             Fully specificied filename of the non-calibrated file (data level < 2)
             0 1

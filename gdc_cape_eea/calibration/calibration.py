@@ -78,7 +78,7 @@ def process_file(data_filename: Path) -> list:
 
     Returns
     -------
-    output_files: `list[pathlib.Path]`
+    output_files: list of `pathlib.Path`
         Fully specificied filenames for the output CDF files.
         The file contains CDF formatted file with n packets including time and [41,4,32] skymap.
 
@@ -297,9 +297,9 @@ def l0_hk_data_to_cdf(
     data: dict or `astropy.timeseries.TimeSeries`
         Raw housekeeping fields from ``parse_hk_packets`` or ``read_raw_hk``.
         Dictionary inputs must include SHCOARSE and SHFINE.
-    original_filename: Path
+    original_filename: `pathlib.Path`
         The Path to the originating file.
-    destination_dir: Path
+    destination_dir: `pathlib.Path`
         The directory to write the output cdf file to.
 
     Returns
