@@ -17,24 +17,24 @@ from spacepy.pycdf import lib
 from swxsoc.swxdata import SWXData
 from swxsoc.util.util import parse_science_filename
 
-import gdctb_cape_eea
-from gdctb_cape_eea import log
-from gdctb_cape_eea.calibration.build_spectra import GDCTB_cape_EEA_Data_Processor
-from gdctb_cape_eea.calibration.skymapfactory import SkymapFactory
-from gdctb_cape_eea.io.eea import EEA
-from gdctb_cape_eea.io.file_tools import (
+import gdc_cape_eea
+from gdc_cape_eea import log
+from gdc_cape_eea.calibration.build_spectra import GDC_cape_EEA_Data_Processor
+from gdc_cape_eea.calibration.skymapfactory import SkymapFactory
+from gdc_cape_eea.io.eea import EEA
+from gdc_cape_eea.io.file_tools import (
     _read_hk_fill_field_names,
     get_apid_for_file,
     is_boot_packet,
     read_raw_hk,
 )
-from gdctb_cape_eea.stepper.stepper_table import (
+from gdc_cape_eea.stepper.stepper_table import (
     CURRENT_STEPPER_TABLE_FILE,
     StepperTable,
     get_stepper_table_for_file,
     store_boot_packet,
 )
-from gdctb_cape_eea.util.time import ccsds_to_cdf_time
+from gdc_cape_eea.util.time import ccsds_to_cdf_time
 
 __all__ = [
     "calibrate_file",
@@ -51,7 +51,7 @@ APIDS = {"HK": [265], "SCIENCE": [260], "BOOT": [266]}
 def process_file(data_filename: Path) -> list:
     """
     This is the entry point for the pipeline processing.
-    It runs all of the various processing steps required to create a L1A GDCTB_cape CDF File.
+    It runs all of the various processing steps required to create a L1A GDC_cape CDF File.
     calls:
 
     .. code-block:: python
@@ -62,9 +62,9 @@ def process_file(data_filename: Path) -> list:
             l0_sci_data_to_cdf(...)
                 SkymapFactory(...)
                 # Use SWXData to populate CDF output file
-                GDCTB_cape_EEA_Data_Processor(...).build_GDCTB_capeData()
+                GDC_cape_EEA_Data_Processor(...).build_GDC_capeData()
                 # Write the File
-                gdctb_cape_eea_data.save(...)
+                gdc_cape_eea_data.save(...)
         # A Custom EEA SkymapFactory
         # SWXData
 
@@ -145,13 +145,13 @@ def calibrate_file(
 
     """
     log.info(f"Calibrating file: {data_filename}.")
-    # stepper = StepperTable(gdctb_cape_eea.stepper_table)
+    # stepper = StepperTable(gdc_cape_eea.stepper_table)
 
     file_metadata = parse_science_filename(data_filename.name)
 
     # check if level 0 binary file, if so call appropriate functions
     if (
-        file_metadata["instrument"] == gdctb_cape_eea.INST_NAME
+        file_metadata["instrument"] == gdc_cape_eea.INST_NAME
         and apid in APIDS["SCIENCE"]
         and file_metadata["level"]
         in ("l0", "raw")  # "raw": APID-named files, e.g. _260_
@@ -199,14 +199,14 @@ def parse_l0_sci_packets(data_filename: Path) -> dict:
 
     Examples
     --------
-    >>> import gdctb_cape_eea.calibration as calib
-    >>> data_filename = "gdctb_cape-eea_l0_2022339-000000_v0.bin"
+    >>> import gdc_cape_eea.calibration as calib
+    >>> data_filename = "gdc_cape-eea_l0_2022339-000000_v0.bin"
     >>> data = calib.parse_eea_sci_packets(data_filename)  # doctest: +SKIP
     """
     log.info(f"Parsing packets from file:{data_filename}.")
 
     pkt = ccsdspy.FixedLength.from_file(
-        Path(gdctb_cape_eea._data_directory) / "gdctb_cape-eea_sci_packet_def.csv"
+        Path(gdc_cape_eea._data_directory) / "gdc_cape-eea_sci_packet_def.csv"
     )
     data = pkt.load(data_filename, include_primary_header=True)
 
@@ -244,14 +244,14 @@ def parse_hk_packets(data_filename: Path) -> dict:
 
     Examples
     --------
-    >>> import gdctb_cape_eea.calibration as calib
-    >>> data_filename = "gdctb_cape-eea_hk_l0_2022339-000000_v0.bin"
+    >>> import gdc_cape_eea.calibration as calib
+    >>> data_filename = "gdc_cape-eea_hk_l0_2022339-000000_v0.bin"
     >>> data = calib.parse_hk_packets(data_filename)  # doctest: +SKIP
     """
     log.info(f"Parsing HK packets from file:{data_filename}.")
 
     pkt = ccsdspy.FixedLength.from_file(
-        os.path.join(gdctb_cape_eea._data_directory, "gdctb_cape-eea_hk_packet_def.csv")
+        os.path.join(gdc_cape_eea._data_directory, "gdc_cape-eea_hk_packet_def.csv")
     )
     data = pkt.load(data_filename, include_primary_header=True)
 
@@ -275,11 +275,11 @@ def parse_hk_packets(data_filename: Path) -> dict:
 
 def _read_hk_field_catdesc() -> dict:
     """Read the CATDESC text for each HK field from the description column of
-    gdctb_cape-eea_hk_packet_def.csv, so field descriptions stay in sync with the
+    gdc_cape-eea_hk_packet_def.csv, so field descriptions stay in sync with the
     packet definition instead of being duplicated in code.
     """
     csv_path = os.path.join(
-        gdctb_cape_eea._data_directory, "gdctb_cape-eea_hk_packet_def.csv"
+        gdc_cape_eea._data_directory, "gdc_cape-eea_hk_packet_def.csv"
     )
     with open(csv_path, "r") as fp:
         reader = csv.DictReader(fp, skipinitialspace=True)
@@ -322,11 +322,11 @@ def l0_hk_data_to_cdf(
         fields = data.items()
 
     bare_attrs = SWXData.global_attribute_template(
-        gdctb_cape_eea.INST_NAME, "l1", "1.0.0"
+        gdc_cape_eea.INST_NAME, "l1", "1.0.0"
     )
     # Distinguishes this from the sci L1 CDF in the output filename (Logical_file_id).
     bare_attrs["Instrument_mode"] = "hk"
-    gdctb_cape_eea_hk_data = SWXData(timeseries=hk_timeseries, meta=bare_attrs)
+    gdc_cape_eea_hk_data = SWXData(timeseries=hk_timeseries, meta=bare_attrs)
 
     hk_catdesc = _read_hk_field_catdesc()
     hk_fill_fields = _read_hk_fill_field_names()
@@ -342,8 +342,8 @@ def l0_hk_data_to_cdf(
         if field in ("SHCOARSE", "SHFINE") or field in hk_fill_fields:
             continue
         try:
-            gdctb_cape_eea_hk_data.add_measurement(
-                f"gdctb_cape_eea_{field.lower()}",
+            gdc_cape_eea_hk_data.add_measurement(
+                f"gdc_cape_eea_{field.lower()}",
                 astropy_units.Quantity(values, astropy_units.dimensionless_unscaled),
                 meta={"CATDESC": hk_catdesc.get(field, f"HK field {field}")},
             )
@@ -352,7 +352,7 @@ def l0_hk_data_to_cdf(
 
     try:
         log.info(f"Writing HK CDF file to {destination_dir}.")
-        cdf_path = gdctb_cape_eea_hk_data.save(destination_dir, True)
+        cdf_path = gdc_cape_eea_hk_data.save(destination_dir, True)
     except Exception as e:  # noqa: BLE001 - last-resort boundary: log any save failure and exit cleanly
         log.error(e)
         sys.exit(2)
@@ -384,8 +384,8 @@ def l0_sci_data_to_cdf(
     --------
     >>> from pathlib import Path
     >>> from swxsoc.util.util import parse_science_filename
-    >>> import gdctb_cape_eea.calibration as calib
-    >>> data_filename = Path("gdctb_cape-eea_l0_2022339-000000_v0.bin")
+    >>> import gdc_cape_eea.calibration as calib
+    >>> data_filename = Path("gdc_cape-eea_l0_2022339-000000_v0.bin")
     >>> metadata = parse_science_filename(data_filename)  # doctest: +SKIP
     >>> data_packets = calib.parse_l0_sci_packets(data_filename)  # doctest: +SKIP
     >>> cdf_filename = calib.l0_sci_data_to_cdf(data_packets, data_filename)  # doctest: +SKIP
@@ -396,7 +396,7 @@ def l0_sci_data_to_cdf(
 
     if data:
         """
-        gdctb_cape_eea.stepper_table for now is defined in gdctb_cape_eea/gdctb_cape_eea/__init__.py
+        gdc_cape_eea.stepper_table for now is defined in gdc_cape_eea/gdc_cape_eea/__init__.py
         """
 
         myEEA = EEA()
@@ -413,13 +413,13 @@ def l0_sci_data_to_cdf(
 
         # https://swxsoc.readthedocs.io/en/latest/user-guide/reading_writing_data.html
         # https://swxsoc.readthedocs.io/en/latest/generated/api/swxsoc.swxdata.SWXData.html#swxsoc.swxdata.SWXData
-        gdctb_cape_eea_factory = GDCTB_cape_EEA_Data_Processor(myEEA)
-        gdctb_cape_eea_factory.build_GDCTB_capeData()
+        gdc_cape_eea_factory = GDC_cape_EEA_Data_Processor(myEEA)
+        gdc_cape_eea_factory.build_GDC_capeData()
 
         try:
             # this writes out the data to CDF file format
             log.info(f"Writing SCI CDF file to {destination_dir}.")
-            cdf_path = gdctb_cape_eea_factory.gdctb_cape_eea_data.save(
+            cdf_path = gdc_cape_eea_factory.gdc_cape_eea_data.save(
                 output_path=destination_dir, overwrite=True
             )
         except Exception as e:  # noqa: BLE001 - last-resort boundary: log any save failure and exit cleanly
@@ -446,7 +446,7 @@ def get_calibration_file(data_filename: Path, time=None) -> Path:
     Examples
     --------
     """
-    return Path(gdctb_cape_eea._calibration_directory) / data_filename
+    return Path(gdc_cape_eea._calibration_directory) / data_filename
 
 
 def is_binary_file(file_path, block_size=1024):

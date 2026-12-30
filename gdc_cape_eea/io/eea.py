@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 N_AZIMUTH = 32  # number of real sky-map azimuth bins
-# The raw ACCUM packet field has 34 channels total (see hermes, now gdctb_cape-eea_sci_packet_def.csv).
+# The raw ACCUM packet field has 34 channels total (see hermes, now gdc_cape-eea_sci_packet_def.csv).
 # Confirmed against the EEA C&DH firmware (GitLab hermes-eea/eea-cdh, eea.vhd/eea_ctrl.vhd):
 # channels 0-31 are the real sky-map azimuth bins; the last two are TOF-ASIC overflow
 # counters, not azimuth data:
@@ -12,7 +12,7 @@ PULSE_B_CHANNEL = N_AZIMUTH  # 32
 PULSE_A_CHANNEL = N_AZIMUTH + 1  # 33
 MAX_STEPS = 256
 REAL4FILL = -1e31
-# this large negative number is cdfepoch of 9999-12-31T23:59:59.999999999 which is the fillvalue from...GDCTB_cape/Astropy or something
+# this large negative number is cdfepoch of 9999-12-31T23:59:59.999999999 which is the fillvalue from...GDC_cape/Astropy or something
 EPOCHTIMEFILL = -9223372036854775808
 INTFILL = 65535
 
@@ -24,7 +24,7 @@ class EEA:
     """
 
     # the first of each sweep, the first of each of the 164 times,
-    # when gdctb_cape_eea_intgr_or_stepper = 1 and  gdctb_cape_eea_step_counter = 0
+    # when gdc_cape_eea_intgr_or_stepper = 1 and  gdc_cape_eea_step_counter = 0
     Epoch: list = field(default_factory=list)
     Generation_date: Any = None
     Logical_file_id: Any = None

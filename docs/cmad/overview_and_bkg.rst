@@ -12,7 +12,7 @@ Science Objectives
 
 This section describes the science objective(s) of the mission.
 
-GDCTB Cape EEA Instrument Description
+GDC Cape EEA Instrument Description
 ============================================================
 
 

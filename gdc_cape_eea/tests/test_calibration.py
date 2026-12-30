@@ -11,27 +11,27 @@ import numpy as np
 import pytest
 from spacepy import pycdf
 
-import gdctb_cape_eea
-import gdctb_cape_eea.calibration as calib
-from gdctb_cape_eea import _calibration_directory, _test_files_directory, log
-from gdctb_cape_eea.calibration.calibration import APIDS
-from gdctb_cape_eea.io import get_apid_for_file, is_boot_packet, read_ccsds
-from gdctb_cape_eea.stepper.stepper_table import (
+import gdc_cape_eea
+import gdc_cape_eea.calibration as calib
+from gdc_cape_eea import _calibration_directory, _test_files_directory, log
+from gdc_cape_eea.calibration.calibration import APIDS
+from gdc_cape_eea.io import get_apid_for_file, is_boot_packet, read_ccsds
+from gdc_cape_eea.stepper.stepper_table import (
     CURRENT_STEPPER_TABLE_FILE,
     get_stepper_table_for_file,
     get_stepper_table_name_for_btabsel,
     get_unique_list,
     store_boot_packet,
 )
-from gdctb_cape_eea.tests.conftest import TEST_PROCESSING
+from gdc_cape_eea.tests.conftest import TEST_PROCESSING
 
 # boot_packet.txt entries in TEST_PROCESSING contain just the stepper table filename to use for
 # whichever science files follow, until the next boot_packet.txt; persisted here to simulate the
 # instrument's real behavior of applying the last-commanded stepper table, not a per-file lookup.
 
 
-SKYMAP_VAR = "gdctb_cape_eea_accum"
-COUNTER_VAR = "gdctb_cape_eea_counter1"
+SKYMAP_VAR = "gdc_cape_eea_accum"
+COUNTER_VAR = "gdc_cape_eea_counter1"
 COUNTER_ABS_TOLERANCE = 2
 
 HK_FIELD_OVERRIDES = {
@@ -91,16 +91,16 @@ def test_read_ccsdspy(small_level0_file):
     key = next(k for k, v in APIDS.items() if apid in v)
 
     if key == "BOOT":
-        packet_def_csv = "gdctb_cape-eea_boot_packet_def.csv"
+        packet_def_csv = "gdc_cape-eea_boot_packet_def.csv"
     elif key == "HK":
-        packet_def_csv = "gdctb_cape-eea_hk_packet_def.csv"
+        packet_def_csv = "gdc_cape-eea_hk_packet_def.csv"
     elif key == "SCIENCE":
-        packet_def_csv = "gdctb_cape-eea_sci_packet_def.csv"
+        packet_def_csv = "gdc_cape-eea_sci_packet_def.csv"
     else:
         raise ValueError(f"Unexpected APID key: {key}")
 
     pkt = ccsdspy.FixedLength.from_file(
-        os.path.join(gdctb_cape_eea._data_directory, packet_def_csv)
+        os.path.join(gdc_cape_eea._data_directory, packet_def_csv)
     )
     result = read_ccsds(small_level0_file, pkt)
     if key == "HK":
@@ -165,10 +165,10 @@ def test_process_file_debug_cdf(tmp_path, monkeypatch, keep_debug_cdf):
 
     monkeypatch.setattr(calib, "process_file", process_file)
     monkeypatch.setattr(
-        "gdctb_cape_eea.tests.test_calibration.is_boot_packet", lambda _: False
+        "gdc_cape_eea.tests.test_calibration.is_boot_packet", lambda _: False
     )
     monkeypatch.setattr(
-        "gdctb_cape_eea.tests.test_calibration.verify_l1a", lambda *_: None
+        "gdc_cape_eea.tests.test_calibration.verify_l1a", lambda *_: None
     )
 
     test_process_file(source, debug_dir if keep_debug_cdf else None)
@@ -181,7 +181,7 @@ def test_process_file_debug_cdf(tmp_path, monkeypatch, keep_debug_cdf):
 
 
 def test_process_hk_matches_dictionary_cdf(tmp_path):
-    source = _test_files_directory / "gdctb_cape-eea_265_2026161-132237_v0.bin"
+    source = _test_files_directory / "gdc_cape-eea_265_2026161-132237_v0.bin"
     legacy_dir = tmp_path / "legacy"
     processed_dir = tmp_path / "processed"
     legacy_dir.mkdir()
@@ -211,7 +211,7 @@ def test_process_hk_matches_dictionary_cdf(tmp_path):
 
 
 def test_process_hk_rejects_mixed_apids(tmp_path):
-    hk_name = "gdctb_cape-eea_265_2026161-132237_v0.bin"
+    hk_name = "gdc_cape-eea_265_2026161-132237_v0.bin"
     hk = next(ccsdspy.utils.iter_packet_bytes(str(_test_files_directory / hk_name)))
     boot = next(
         ccsdspy.utils.iter_packet_bytes(
@@ -227,7 +227,7 @@ def test_process_hk_rejects_mixed_apids(tmp_path):
 
 def verify_l1a(data_filename, output_l1a):
 
-    from gdctb_cape_eea.io.eea import EPOCHTIMEFILL, INTFILL, REAL4FILL
+    from gdc_cape_eea.io.eea import EPOCHTIMEFILL, INTFILL, REAL4FILL
 
     assert os.path.getsize(output_l1a) > 275000
     with pycdf.CDF(str(output_l1a)) as cdf:
@@ -300,7 +300,7 @@ def verify_l1a(data_filename, output_l1a):
 
 
 # Raw HK analog/thermistor monitors are all 16-bit unsigned counts (see
-# gdctb_cape-eea_hk_packet_def.csv), so this is the largest raw value any of them can report.
+# gdc_cape-eea_hk_packet_def.csv), so this is the largest raw value any of them can report.
 RAW_FULL_SCALE = 2**16 - 1
 
 # Sane engineering-unit windows for the fixed supply rails and thermistors, derived from each
@@ -332,11 +332,11 @@ def verify_hk(cdf):
     ----------
     cdf : spacepy.pycdf.CDF
         An open L1A HK CDF (as written by `l0_hk_data_to_cdf`). HK fields are stored as raw,
-        uncalibrated counts under variable names `gdctb_cape_eea_<field>` (lowercased), matching
-        gdctb_cape-eea_hk_packet_def.csv.
+        uncalibrated counts under variable names `gdc_cape_eea_<field>` (lowercased), matching
+        gdc_cape-eea_hk_packet_def.csv.
     """
     for field, overrides in HK_FIELD_OVERRIDES.items():
-        var_name = f"gdctb_cape_eea_{field.lower()}"
+        var_name = f"gdc_cape_eea_{field.lower()}"
         if var_name not in cdf:
             continue
         raw = np.asarray(cdf[var_name][:], dtype=float)

@@ -7,15 +7,14 @@ from astropy.table import Table
 from astropy.timeseries import TimeSeries
 from ccsdspy.utils import iter_packet_bytes
 
-import gdctb_cape_eea
-from gdctb_cape_eea.io import read_raw_hk
-from gdctb_cape_eea.stepper.stepper_table import StepperTable, validate_stepper_table
+import gdc_cape_eea
+from gdc_cape_eea.io import read_raw_hk
+from gdc_cape_eea.stepper.stepper_table import StepperTable, validate_stepper_table
 
 
 def test_read_raw_hk():
     filename = (
-        gdctb_cape_eea._test_files_directory
-        / "gdctb_cape-eea_265_2026161-132237_v0.bin"
+        gdc_cape_eea._test_files_directory / "gdc_cape-eea_265_2026161-132237_v0.bin"
     )
     result = read_raw_hk(filename)
 
@@ -35,14 +34,12 @@ def test_read_raw_hk():
 
 @pytest.mark.parametrize("include_hk", [False, True])
 def test_read_raw_hk_rejects_non_hk_packets(tmp_path, include_hk):
-    test_dir = gdctb_cape_eea._test_files_directory
+    test_dir = gdc_cape_eea._test_files_directory
     boot = next(iter_packet_bytes(str(test_dir / "20261014040843395730000_boot.bin")))
     content = boot
     if include_hk:
         hk = next(
-            iter_packet_bytes(
-                str(test_dir / "gdctb_cape-eea_265_2026161-132237_v0.bin")
-            )
+            iter_packet_bytes(str(test_dir / "gdc_cape-eea_265_2026161-132237_v0.bin"))
         )
         content = hk + boot
     filename = tmp_path / "packets.bin"
@@ -62,7 +59,7 @@ def test_read_raw_hk_rejects_empty_file(tmp_path):
 
 def test_read_cpt_stepper_file():
     lines = (
-        (gdctb_cape_eea._calibration_directory / "cpt_stepper.csv")
+        (gdc_cape_eea._calibration_directory / "cpt_stepper.csv")
         .read_text()
         .splitlines()
     )
@@ -95,7 +92,7 @@ def test_characterize_stepper(first_stepper_file):
     ],
 )
 def test_parse_stepper_table(filename, row_count):
-    with (gdctb_cape_eea._calibration_directory / filename).open(newline="") as file:
+    with (gdc_cape_eea._calibration_directory / filename).open(newline="") as file:
         rows = list(csv.DictReader(file))
     expected_energies = [float(row["energy"]) for row in rows]
     expected_deflections = [float(row["deflection"]) for row in rows]
@@ -152,7 +149,7 @@ def test_stepper_table_raises_on_swapped_columns_file(tmp_path, monkeypatch):
             for i in range(50)
         )
     )
-    monkeypatch.setattr(gdctb_cape_eea, "_calibration_directory", tmp_path)
+    monkeypatch.setattr(gdc_cape_eea, "_calibration_directory", tmp_path)
 
     with pytest.raises(ValueError, match="failed validation"):
         StepperTable("swapped_stepper.csv")

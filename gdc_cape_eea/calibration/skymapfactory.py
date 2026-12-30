@@ -1,7 +1,7 @@
 import numpy as np
 
-from gdctb_cape_eea import log
-from gdctb_cape_eea.io.eea import (
+from gdc_cape_eea import log
+from gdc_cape_eea.io.eea import (
     INTFILL,
     MAX_STEPS,
     N_AZIMUTH,
@@ -9,14 +9,14 @@ from gdctb_cape_eea.io.eea import (
     PULSE_B_CHANNEL,
     REAL4FILL,
 )
-from gdctb_cape_eea.util.time import ccsds_to_cdf_time
+from gdc_cape_eea.util.time import ccsds_to_cdf_time
 
 
 def SkymapFactory(l0_cdf, stepper, myEEA):
     """This may eventually be handled in a python multiprocessor module instance:
-    ['Epoch', 'Epoch_plus_var', 'Epoch_minus_var', 'gdctb_cape_eea_step_counter',
-     'gdctb_cape_eea_counter1', 'gdctb_cape_eea_counter2', 'gdctb_cape_eea_accumulations',
-     'gdctb_cape_ eea_sector_index', 'gdctb_cape_eea_sector_label'])
+    ['Epoch', 'Epoch_plus_var', 'Epoch_minus_var', 'gdc_cape_eea_step_counter',
+     'gdc_cape_eea_counter1', 'gdc_cape_eea_counter2', 'gdc_cape_eea_accumulations',
+     'gdc_cape_ eea_sector_index', 'gdc_cape_eea_sector_label'])
 
     Parameters
     -----------
@@ -121,7 +121,7 @@ def SkymapFactory(l0_cdf, stepper, myEEA):
             continue
         # ACCUM carries 34 raw channels per packet: the first N_AZIMUTH (32) are real
         # sky-map azimuth bins; the last two are TOF-ASIC overflow counters (see
-        # gdctb_cape_eea.io.EEA PULSE_A_CHANNEL/PULSE_B_CHANNEL), not azimuth measurements,
+        # gdc_cape_eea.io.EEA PULSE_A_CHANNEL/PULSE_B_CHANNEL), not azimuth measurements,
         # so they're split out here rather than copied into the skymap as if they were.
         accum_slice = l0_cdf["ACCUM"][start_idx:finish_idx]
         # So note here we are appending the entire sweep's worth of data to the package, not just a single packet.

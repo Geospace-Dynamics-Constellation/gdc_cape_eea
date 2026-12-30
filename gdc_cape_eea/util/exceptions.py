@@ -22,9 +22,9 @@ __all__ = [
 
 class cape_eeaWarning(Warning):
     """
-    The base warning class from which all GDCTB CAPE_EEA warnings should inherit.
+    The base warning class from which all GDC CAPE_EEA warnings should inherit.
 
-    Any warning inheriting from this class is handled by the GDCTB CAPE_EEA
+    Any warning inheriting from this class is handled by the GDC CAPE_EEA
     logger. This warning should not be issued in normal code. Use
     "cape_eeaUserWarning" instead or a specific sub-class.
     """
@@ -32,7 +32,7 @@ class cape_eeaWarning(Warning):
 
 class cape_eeaUserWarning(UserWarning, cape_eeaWarning):
     """
-    The primary warning class for GDCTB CAPE_EEA.
+    The primary warning class for GDC CAPE_EEA.
 
     Use this if you do not need a specific type of warning.
     """

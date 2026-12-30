@@ -1,7 +1,7 @@
 Documentation
 -------------
 
-This is the documentation for GDCTB cape_eea.
+This is the documentation for GDC cape_eea.
 
 .. toctree::
    :maxdepth: 2

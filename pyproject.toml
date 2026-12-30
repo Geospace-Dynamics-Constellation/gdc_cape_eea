@@ -5,8 +5,8 @@ requires = ["setuptools>=77.0.0",
 build-backend = 'setuptools.build_meta'
 
 [project]
-name = "gdctb_cape_eea"
-description = "A Python package to process and analyze data from the GDCTB cape_eea instrument."
+name = "gdc_cape_eea"
+description = "A Python package to process and analyze data from the gdc cape_eea instrument."
 readme = "README.rst"
 dynamic = ["version"]
 authors = [{name = "Andrew Robbertz", email="andrew.l.robbertz@nasa.gov"},
@@ -36,7 +36,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-  "gdctb_cape_eea[docs,test,style]"
+  "gdc_cape_eea[docs,test,style]"
 ]
 
 docs = [
@@ -55,17 +55,17 @@ test = [
 style = ['ruff==0.17.6']
 
 [tool.setuptools.package-data]
-"gdctb_cape_eea.data" = ["**"]
+"gdc_cape_eea.data" = ["**"]
 
 [tool.setuptools.packages.find]
-include = ["gdctb_cape_eea*"]
+include = ["gdc_cape_eea*"]
 
 [tool.setuptools_scm]
-write_to = "gdctb_cape_eea/_version.py"
+write_to = "gdc_cape_eea/_version.py"
 
 [tool.pytest.ini_options]
 testpaths = [
-   "gdctb_cape_eea/tests",
+   "gdc_cape_eea/tests",
    "docs"
 ]
 doctest_plus = "enabled"
@@ -74,19 +74,19 @@ addopts = "--doctest-rst"
 
 [tool.coverage.run]
 omit = [
-  'gdctb_cape_eea/__init*',
-  'gdctb_cape_eea/conftest.py',
-  'gdctb_cape_eea/*setup_package*',
-  'gdctb_cape_eea/tests/*',
-  'gdctb_cape_eea/*/tests/*',
-  'gdctb_cape_eea/extern/*',
-  'gdctb_cape_eea/version*',
-  '*/gdctb_cape_eea/__init*',
-  '*/gdctb_cape_eea/conftest.py',
-  '*/gdctb_cape_eea/*setup_package*',
-  '*/gdctb_cape_eea/tests/*',
-  '*/gdctb_cape_eea/*/tests/*',
-  '*/gdctb_cape_eea/extern/*',
-  '*/gdctb_cape_eea/version*',
+  'gdc_cape_eea/__init*',
+  'gdc_cape_eea/conftest.py',
+  'gdc_cape_eea/*setup_package*',
+  'gdc_cape_eea/tests/*',
+  'gdc_cape_eea/*/tests/*',
+  'gdc_cape_eea/extern/*',
+  'gdc_cape_eea/version*',
+  '*/gdc_cape_eea/__init*',
+  '*/gdc_cape_eea/conftest.py',
+  '*/gdc_cape_eea/*setup_package*',
+  '*/gdc_cape_eea/tests/*',
+  '*/gdc_cape_eea/*/tests/*',
+  '*/gdc_cape_eea/extern/*',
+  '*/gdc_cape_eea/version*',
 ]
 

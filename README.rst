@@ -14,28 +14,28 @@ Overview
     * - build status
       - |testing| |codestyle| |coverage|
 
-.. |docs| image:: https://github.com/GDC-Trailblazer/gdctb_cape_eea/actions/workflows/docs.yml/badge.svg
-    :target: https://github.com/GDC-Trailblazer/gdctb_cape_eea/actions/workflows/docs.yml
+.. |docs| image:: https://github.com/Geospace-Dynamics-Constellation/gdc_cape_eea/actions/workflows/docs.yml/badge.svg
+    :target: https://github.com/Geospace-Dynamics-Constellation/gdc_cape_eea/actions/workflows/docs.yml
     :alt: Documentation Build Status
 
-.. |testing| image:: https://github.com/GDC-Trailblazer/gdctb_cape_eea/actions/workflows/testing.yml/badge.svg
-    :target: https://github.com/GDC-Trailblazer/gdctb_cape_eea/actions/workflows/testing.yml
+.. |testing| image:: https://github.com/Geospace-Dynamics-Constellation/gdc_cape_eea/actions/workflows/testing.yml/badge.svg
+    :target: https://github.com/Geospace-Dynamics-Constellation/gdc_cape_eea/actions/workflows/testing.yml
     :alt: Build Status
 
-.. |coverage| image:: https://codecov.io/gh/GDC-Trailblazer/gdctb_cape_eea/branch/main/graph/badge.svg?token=PSEF942JD2 
-    :target: https://codecov.io/gh/GDC-Trailblazer/gdctb_cape_eea
+.. |coverage| image:: https://codecov.io/gh/Geospace-Dynamics-Constellation/gdc_cape_eea/branch/main/graph/badge.svg?token=PSEF942JD2 
+    :target: https://codecov.io/gh/Geospace-Dynamics-Constellation/gdc_cape_eea
 
-.. |codestyle| image:: https://github.com/GDC-Trailblazer/gdctb_cape_eea/actions/workflows/codestyle.yml/badge.svg
-    :target: https://github.com/GDC-Trailblazer/gdctb_cape_eea/actions/workflows/codestyle.yml
+.. |codestyle| image:: https://github.com/Geospace-Dynamics-Constellation/gdc_cape_eea/actions/workflows/codestyle.yml/badge.svg
+    :target: https://github.com/Geospace-Dynamics-Constellation/gdc_cape_eea/actions/workflows/codestyle.yml
     :alt: Codestyle and linting using flake8
 
-.. |readthedocs| image:: https://readthedocs.org/projects/gdctb-cape-eea/badge/?version=latest
-    :target: https://gdctb-cape-eea.readthedocs.io/en/latest/?badge=latest
+.. |readthedocs| image:: https://readthedocs.org/projects/gdc-cape-eea/badge/?version=latest
+    :target: https://gdc-cape-eea.readthedocs.io/en/latest/?badge=latest
     :alt: Documentation Status
 
 .. end-badges
 
-This is a Python package for processing and analyzing data from the Electron Electrostatic Analyzer (EEA) instrument on the GDC-Trailblazer Mission.
+This is a Python package for processing and analyzing data from the Electron Electrostatic Analyzer (EEA) instrument on the Geospace-Dynamics-Constellation Mission.
 
 The EEA provides measurements of low-energy electrons in the solar wind and in Earth's deep magnetotail by measuring electron flux as functions of energy and direction.
 
@@ -52,13 +52,13 @@ For calibration, the pipeline relies on binary files located in the `data` direc
 To test the calibration code with a new binary file, simply replace the existing test file in the data directory and submit a new pull request. 
 The pipeline will then apply the calibration code to this new file.
 
-For comprehensive guidelines on testing the calibration code within our CI/CD framework, please read the `Workflow for Maintainers Documentation <https://gdctb-cape-eea.readthedocs.io/en/latest/dev-guide/maintainer_workflow.html>`.
+For comprehensive guidelines on testing the calibration code within our CI/CD framework, please read the `Workflow for Maintainers Documentation <https://gdc-cape-eea.readthedocs.io/en/latest/dev-guide/maintainer_workflow.html>`.
 
 
 Contributing
 ------------
 
-We love contributions! `gdctb_cape_eea` is open source,
+We love contributions! `gdc_cape_eea` is open source,
 built on open source, and we'd love to have you hang out in our community.
 
 **Imposter syndrome disclaimer**: We want your help. No, really.
@@ -84,7 +84,7 @@ the errors and assumptions that seasoned contributors have glossed over.
 Note: This disclaimer was originally written by
 `Adrienne Lowe <https://github.com/adriennefriend>`_ for a
 `PyCon talk <https://www.youtube.com/watch?v=6Uj746j9Heo>`_, and was adapted by
-gdctb_cape_eea based on its use in the README file for the
+gdc_cape_eea based on its use in the README file for the
 `MetPy project <https://github.com/Unidata/MetPy>`_.
 
 Code of Conduct

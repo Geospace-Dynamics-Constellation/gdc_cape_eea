@@ -12,7 +12,7 @@ The project's coding standards are documented in the `SWxSOC Package <https://sw
 
 The following standards are specific to this repository.
 
-GDC-Trailblazer Instrument Standards
+Geospace-Dynamics-Constellation Instrument Standards
 ====================================
 
 insert instrument specific standards here.

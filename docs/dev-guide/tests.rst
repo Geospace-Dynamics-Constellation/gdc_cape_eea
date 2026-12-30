@@ -18,7 +18,7 @@ The processing tests generate CDF files in temporary directories, which are
 removed after each test. To keep successfully verified CDF files for inspection,
 pass an existing output directory using ``--debug-cdf``::
 
-    pytest gdctb_cape_eea/tests/test_calibration.py --debug-cdf /path/to/output
+    pytest gdc_cape_eea/tests/test_calibration.py --debug-cdf /path/to/output
 
 Without this option, no CDF debug copies are saved. Files with the same name in
 the output directory will be overwritten. Previously saved copies are not

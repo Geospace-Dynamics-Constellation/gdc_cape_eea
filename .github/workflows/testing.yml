@@ -28,7 +28,7 @@ jobs:
         python -m pip install --upgrade pip
         python -m pip install -e .[test]
     - name: Run tests
-      run: pytest gdctb_cape_eea docs --cov gdctb_cape_eea
+      run: pytest gdc_cape_eea docs --cov gdc_cape_eea
       env:
         PLATFORM: ${{ matrix.platform }}
     - name: Upload coverage reports to Codecov with GitHub Action

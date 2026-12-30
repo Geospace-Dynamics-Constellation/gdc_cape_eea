@@ -7,8 +7,8 @@ from astropy.timeseries import TimeSeries
 from ccsdspy import FixedLength
 from ccsdspy.utils import read_primary_headers
 
-import gdctb_cape_eea
-from gdctb_cape_eea.util.time import ccsds_to_cdf_time
+import gdc_cape_eea
+from gdc_cape_eea.util.time import ccsds_to_cdf_time
 
 """
 This module provides a generic file reader.
@@ -96,7 +96,7 @@ def read_ccsds(filename: Path, pkt_def: FixedLength):
 
 def _read_hk_fill_field_names() -> set[str]:
     """Find fill fields, whose decoded sub-byte values may include neighboring bits."""
-    csv_path = gdctb_cape_eea._data_directory / "gdctb_cape-eea_hk_packet_def.csv"
+    csv_path = gdc_cape_eea._data_directory / "gdc_cape-eea_hk_packet_def.csv"
     with csv_path.open(newline="") as fp:
         reader = csv.DictReader(fp, skipinitialspace=True)
         return {
@@ -130,7 +130,7 @@ def read_raw_hk(filename: str | Path) -> TimeSeries:
             f"Expected only housekeeping APID 265 in {filename}; found {sorted(apids)}"
         )
 
-    definition = gdctb_cape_eea._data_directory / "gdctb_cape-eea_hk_packet_def.csv"
+    definition = gdc_cape_eea._data_directory / "gdc_cape-eea_hk_packet_def.csv"
     packets = FixedLength.from_file(definition).load(
         filename, include_primary_header=True
     )
